@@ -22,4 +22,10 @@ public class MedicineController {
     public ResponseEntity<Medicine> getById(@PathVariable Long id) {
         return ResponseEntity.ok(medicineService.getMedicineById(id));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Medicine> update(@PathVariable Long id, @RequestBody Medicine medicine) {
+        medicine.setId(id);
+        return ResponseEntity.ok(medicineService.updateMedicine(medicine));
+    }
 }
